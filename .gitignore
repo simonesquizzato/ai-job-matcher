@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Secrets and personal data: never commit
+.env
+data/private/
+data/jobs*.jsonl
+output/
+*.pdf
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

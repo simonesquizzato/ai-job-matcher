@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-job-matcher"
+version = "0.1.0"
+description = "Match job postings to a CV with local embeddings (RAG) and LLM-generated, evidence-grounded explanations."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Simone Squizzato" }]
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.0",
+    "numpy>=1.26",
+    "pydantic>=2.6",
+    "pypdf>=4.0",
+    "requests>=2.31",
+    "sentence-transformers>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+jobmatcher = "jobmatcher.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
